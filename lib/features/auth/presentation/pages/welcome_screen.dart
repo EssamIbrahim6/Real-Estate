@@ -5,15 +5,12 @@ import 'package:go_router/go_router.dart';
 import 'package:real_estate_app/core/constants/app_assets.dart';
 import 'package:real_estate_app/core/helpers/auth_navigation_helper.dart';
 import 'package:real_estate_app/l10n/generated/app_localizations.dart';
-
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/helpers/spacing.dart';
 import '../../../../core/widgets/app_feedback.dart';
 import '../cubit/auth_cubit.dart';
 import '../cubit/auth_state.dart';
-
 import '../widgets/social_auth_button.dart';
-
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
 
