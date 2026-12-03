@@ -2,6 +2,7 @@ enum BookingStatus {
   pending,
   confirmed,
   cancelled,
+  rejected,
   completed;
 
   static BookingStatus fromString(String? value) {
@@ -10,6 +11,8 @@ enum BookingStatus {
         return BookingStatus.confirmed;
       case 'cancelled':
         return BookingStatus.cancelled;
+      case 'rejected':
+        return BookingStatus.rejected;
       case 'completed':
         return BookingStatus.completed;
       case 'pending':
@@ -26,6 +29,8 @@ enum BookingStatus {
         return 'confirmed';
       case BookingStatus.cancelled:
         return 'cancelled';
+      case BookingStatus.rejected:
+        return 'rejected';
       case BookingStatus.completed:
         return 'completed';
     }
@@ -33,5 +38,18 @@ enum BookingStatus {
 
   bool get isCancellable =>
       this == BookingStatus.pending || this == BookingStatus.confirmed;
-}
 
+  bool canTransitionTo(BookingStatus next) {
+    return switch (this) {
+      BookingStatus.pending =>
+        next == BookingStatus.confirmed ||
+            next == BookingStatus.cancelled ||
+            next == BookingStatus.rejected,
+      BookingStatus.confirmed =>
+        next == BookingStatus.completed || next == BookingStatus.cancelled,
+      BookingStatus.cancelled ||
+      BookingStatus.rejected ||
+      BookingStatus.completed => false,
+    };
+  }
+}

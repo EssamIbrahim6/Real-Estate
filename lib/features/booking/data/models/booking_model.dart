@@ -103,14 +103,10 @@ class BookingModel extends BookingEntity {
     };
   }
 
-  /// Builds the deterministic booking document ID used for duplicate prevention.
+  /// Builds the legacy document ID used before atomic booking locks.
   ///
   /// Format: `{estateId}_{customerId}_{yyyyMMdd}_{slotKey}`
   ///
-  /// **Limitation:** This client-side deterministic ID + Firestore `setDoc`
-  /// strategy reduces but does not eliminate race conditions. Two simultaneous
-  /// requests with the same key may both pass; Cloud Functions transactions
-  /// would be required for a strict guarantee.
   static String buildDeterministicId({
     required String estateId,
     required String customerId,
@@ -123,4 +119,3 @@ class BookingModel extends BookingEntity {
     return '${estateId}_${customerId}_${dateKey}_$slotKey';
   }
 }
-

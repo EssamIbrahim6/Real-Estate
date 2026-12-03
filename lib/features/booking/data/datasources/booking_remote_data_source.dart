@@ -27,26 +27,65 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
 
   CollectionReference<Map<String, dynamic>> get _bookings =>
       _firestore.collection('bookings');
+  CollectionReference<Map<String, dynamic>> get _bookingLocks =>
+      _firestore.collection('bookingLocks');
 
-  /// Creates a booking using a deterministic document ID to prevent duplicates.
-  ///
-  /// Uses `setDoc` with `SetOptions(merge: false)` which will fail if the
-  /// document already exists (Firestore will throw a PERMISSION_DENIED or
-  /// ALREADY_EXISTS error depending on rules). Combined with the deterministic
-  /// ID scheme, this reduces duplicate submissions.
+  DocumentReference<Map<String, dynamic>> _lockRef(
+    String customerId,
+    String estateId,
+  ) => _bookingLocks.doc(customerId).collection('estates').doc(estateId);
+
   @override
   Future<BookingEntity> createBooking(BookingModel model) async {
-    final docId = BookingModel.buildDeterministicId(
-      estateId: model.estateId,
-      customerId: model.customerId,
-      bookingDate: model.bookingDate,
-      timeSlot: model.timeSlot,
-    );
+    final existingActiveBooking = await _bookings
+        .where('customerId', isEqualTo: model.customerId)
+        .where('estateId', isEqualTo: model.estateId)
+        .where('status', whereIn: ['pending', 'confirmed'])
+        .limit(1)
+        .get();
+    if (existingActiveBooking.docs.isNotEmpty) {
+      throw FirebaseException(
+        plugin: 'cloud_firestore',
+        code: 'already-exists',
+        message: 'An active booking already exists for this property.',
+      );
+    }
 
-    final docRef = _bookings.doc(docId);
-    await docRef.set(model.toFirestore());
+    final bookingRef = _bookings.doc();
+    final lockRef = _lockRef(model.customerId, model.estateId);
+    await _firestore.runTransaction((transaction) async {
+      final lockSnapshot = await transaction.get(lockRef);
+      if (lockSnapshot.exists) {
+        final lockData = lockSnapshot.data();
+        final previousBookingId = lockData?['bookingId'] as String?;
+        if (previousBookingId != null && previousBookingId.isNotEmpty) {
+          final previousBooking = await transaction.get(
+            _bookings.doc(previousBookingId),
+          );
+          if (previousBooking.exists &&
+              BookingStatus.fromString(
+                previousBooking.data()?['status'] as String?,
+              ).isCancellable) {
+            throw FirebaseException(
+              plugin: 'cloud_firestore',
+              code: 'already-exists',
+              message: 'An active booking already exists for this property.',
+            );
+          }
+        }
+      }
 
-    final snap = await docRef.get();
+      transaction.set(bookingRef, model.toFirestore());
+      transaction.set(lockRef, {
+        'bookingId': bookingRef.id,
+        'customerId': model.customerId,
+        'estateId': model.estateId,
+        'agentId': model.agentId,
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+    });
+
+    final snap = await bookingRef.get();
     return BookingModel.fromFirestore(snap);
   }
 
@@ -58,9 +97,7 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
         .snapshots()
         .map(
           (snap) =>
-              snap.docs
-                  .map((doc) => BookingModel.fromFirestore(doc))
-                  .toList(),
+              snap.docs.map((doc) => BookingModel.fromFirestore(doc)).toList(),
         );
   }
 
@@ -82,9 +119,38 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
     required String bookingId,
     required String requesterId,
   }) async {
-    await _bookings.doc(bookingId).update(
-      BookingModel.statusUpdatePayload(BookingStatus.cancelled),
-    );
+    final bookingRef = _bookings.doc(bookingId);
+    await _firestore.runTransaction((transaction) async {
+      final bookingSnapshot = await transaction.get(bookingRef);
+      if (!bookingSnapshot.exists) {
+        throw FirebaseException(
+          plugin: 'cloud_firestore',
+          code: 'not-found',
+          message: 'Booking not found.',
+        );
+      }
+      final data = bookingSnapshot.data()!;
+      if (data['customerId'] != requesterId) {
+        throw FirebaseException(
+          plugin: 'cloud_firestore',
+          code: 'permission-denied',
+          message: 'Only the customer can cancel this booking.',
+        );
+      }
+      final status = BookingStatus.fromString(data['status'] as String?);
+      if (!status.canTransitionTo(BookingStatus.cancelled)) {
+        throw FirebaseException(
+          plugin: 'cloud_firestore',
+          code: 'failed-precondition',
+          message: 'This booking can no longer be cancelled.',
+        );
+      }
+
+      transaction.update(
+        bookingRef,
+        BookingModel.statusUpdatePayload(BookingStatus.cancelled),
+      );
+    });
   }
 
   @override
@@ -94,14 +160,12 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
     required DateTime bookingDate,
     required String timeSlot,
   }) async {
-    final docId = BookingModel.buildDeterministicId(
-      estateId: estateId,
-      customerId: customerId,
-      bookingDate: bookingDate,
-      timeSlot: timeSlot,
-    );
-    final snap = await _bookings.doc(docId).get();
-    return snap.exists;
+    final snapshot = await _bookings
+        .where('customerId', isEqualTo: customerId)
+        .where('estateId', isEqualTo: estateId)
+        .where('status', whereIn: ['pending', 'confirmed'])
+        .limit(1)
+        .get();
+    return snapshot.docs.isNotEmpty;
   }
 }
-

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
-import '../../../../core/constants/app_colors.dart';
 import '../../../../features/estate/domain/entities/estate_entity.dart';
 
 class EstateMapSection extends StatelessWidget {
@@ -13,6 +12,7 @@ class EstateMapSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     final latLng = LatLng(
       location.latitude != 0.0
           ? location.latitude
@@ -25,7 +25,7 @@ class EstateMapSection extends StatelessWidget {
       width: double.infinity,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.inputBorder),
+        border: Border.all(color: colors.outlineVariant),
       ),
       clipBehavior: Clip.antiAlias,
       child: Stack(
@@ -50,9 +50,9 @@ class EstateMapSection extends StatelessWidget {
                     point: latLng,
                     width: 44,
                     height: 44,
-                    child: const Icon(
+                    child: Icon(
                       Icons.location_on,
-                      color: AppColors.brandGreen,
+                      color: colors.primary,
                       size: 40,
                     ),
                   ),
@@ -70,22 +70,22 @@ class EstateMapSection extends StatelessWidget {
                   vertical: 6,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.brandNavy.withValues(alpha: 0.85),
+                  color: colors.primary.withValues(alpha: 0.88),
                   borderRadius: BorderRadius.circular(20),
                 ),
-                child: const Row(
+                child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(
                       Icons.open_in_full_rounded,
-                      color: Colors.white,
+                      color: colors.onPrimary,
                       size: 13,
                     ),
                     SizedBox(width: 5),
                     Text(
                       'View Full Map',
                       style: TextStyle(
-                        color: Colors.white,
+                        color: colors.onPrimary,
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
                       ),

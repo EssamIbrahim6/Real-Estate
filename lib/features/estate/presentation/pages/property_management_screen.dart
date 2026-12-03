@@ -337,6 +337,7 @@ class _UserPropertyCard extends StatelessWidget {
   Widget _buildStatusBadge(BuildContext context, String rawStatus) {
     final l10n = AppLocalizations.of(context);
     final status = rawStatus.toLowerCase().trim();
+    final colors = Theme.of(context).colorScheme;
 
     Color bgColor;
     Color textColor;
@@ -344,18 +345,18 @@ class _UserPropertyCard extends StatelessWidget {
 
     switch (status) {
       case 'pending':
-        bgColor = Colors.amber.withValues(alpha: 0.15);
-        textColor = Colors.amber.shade900;
+        bgColor = colors.secondaryContainer;
+        textColor = colors.onSecondaryContainer;
         label = l10n?.myPropertiesStatusPending ?? 'Pending Review';
       case 'rejected':
-        bgColor = Colors.red.withValues(alpha: 0.15);
-        textColor = Colors.red.shade800;
+        bgColor = colors.errorContainer;
+        textColor = colors.onErrorContainer;
         label = l10n?.myPropertiesStatusRejected ?? 'Rejected';
       case 'active':
       case 'approved':
       default:
-        bgColor = Colors.green.withValues(alpha: 0.15);
-        textColor = Colors.green.shade800;
+        bgColor = colors.tertiaryContainer;
+        textColor = colors.onTertiaryContainer;
         label = l10n?.myPropertiesStatusActive ?? 'Active';
     }
 

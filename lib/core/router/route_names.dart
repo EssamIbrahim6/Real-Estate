@@ -10,6 +10,7 @@ abstract class AppRoutes {
   static const String home = '/home';
   static const String explore = '/explore';
   static const String search = '/search';
+  static const String searchAi = '/search/ai';
   static const String favorites = '/favorites';
   static const String chat = '/chat';
   static const String chatConversation = '/chat/conversation/:conversationId';

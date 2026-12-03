@@ -1003,8 +1003,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bookingSuccess => 'تم حجز موعد المعاينة بنجاح!';
 
   @override
-  String get bookingDuplicateError =>
-      'لديك بالفعل حجز لهذا التاريخ والوقت المحدد.';
+  String get bookingDuplicateError => 'لديك حجز نشط بالفعل لهذا العقار.';
 
   @override
   String get bookingError => 'فشل الحجز.';
@@ -1088,6 +1087,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get bookingStatusCancelled => 'ملغي';
+
+  @override
+  String get bookingStatusRejected => 'مرفوض';
 
   @override
   String get bookingStatusCompleted => 'مكتمل';
@@ -1357,6 +1359,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get categoryChalet => 'شاليه';
 
   @override
+  String get categoryCottage => 'كوخ';
+
+  @override
   String get supportWebsite => 'الموقع الإلكتروني';
 
   @override
@@ -1377,4 +1382,69 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get supportEmailCopied => 'تم نسخ عنوان البريد الإلكتروني للدعم';
+
+  @override
+  String get searchAiAction => 'بحث ذكي';
+
+  @override
+  String get searchAiOpen => 'فتح البحث الذكي';
+
+  @override
+  String get searchAiModeTooltip => 'وضع البحث الذكي';
+
+  @override
+  String get searchAiInputLabel => 'صف العقار الذي تبحث عنه';
+
+  @override
+  String get searchAiFilterButton => 'مراجعة الفلاتر';
+
+  @override
+  String get searchAiInitialTitle => 'أخبرنا عمّا تبحث عنه';
+
+  @override
+  String get searchAiInitialHint =>
+      'اكتب وصفاً طبيعياً للعقار، ثم راجع الفلاتر قبل استكشاف النتائج.';
+
+  @override
+  String get searchAiEmptyTitle => 'لا توجد عقارات مطابقة';
+
+  @override
+  String get searchAiEmptyHint => 'عدّل الفلاتر أو جرّب وصفاً أكثر تحديداً.';
+
+  @override
+  String get searchAiRateLimitError =>
+      'البحث الذكي مشغول مؤقتاً. انتظر قليلاً ثم حاول مرة أخرى.';
+
+  @override
+  String get searchAiQuotaError =>
+      'تم بلوغ الحصة الحالية لخدمة البحث الذكي. لا يزال البحث اليدوي متاحاً.';
+
+  @override
+  String get searchAiAuthError =>
+      'تعذر التحقق من صلاحية البحث الذكي. تواصل مع الدعم؛ البحث اليدوي متاح.';
+
+  @override
+  String get searchAiServiceError =>
+      'البحث الذكي غير متاح مؤقتاً. لا يزال البحث اليدوي متاحاً.';
+
+  @override
+  String get searchAiParsing => 'جاري فهم طلبك بالذكاء الاصطناعي...';
+
+  @override
+  String get searchAiSearching => 'جاري البحث عن العقارات المطابقة...';
+
+  @override
+  String get searchActiveFilters => 'الفلاتر المطبّقة';
+
+  @override
+  String get searchClearAll => 'مسح الكل';
+
+  @override
+  String get searchUnsupportedNote => 'تعذرت تصفية هذه الشروط تلقائياً:';
+
+  @override
+  String get searchAiTryExamples => 'جرّب أمثلة البحث الذكي';
+
+  @override
+  String get searchDistrict => 'المنطقة';
 }

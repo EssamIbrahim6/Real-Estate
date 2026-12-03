@@ -34,6 +34,7 @@ import 'package:real_estate_app/features/booking/presentation/pages/book_tour_sc
 import 'package:real_estate_app/features/booking/presentation/pages/booking_details_screen.dart';
 import 'package:real_estate_app/features/booking/presentation/pages/booking_history_screen.dart';
 import 'package:real_estate_app/features/notifications/presentation/pages/notifications_screen.dart';
+
 import '../di/dependency_injection.dart';
 import '../navigation/main_navigation_shell.dart';
 import 'route_names.dart';
@@ -168,6 +169,19 @@ class AppRouter {
                 builder: (context, state) => BlocProvider(
                   create: (_) => sl<SearchCubit>(),
                   child: const SearchScreen(),
+                ),
+              ),
+              GoRoute(
+                path: AppRoutes.searchAi,
+                name: 'search-ai',
+                builder: (context, state) => BlocProvider(
+                  create: (_) => sl<SearchCubit>(),
+                  child: SearchScreen(
+                    initialPrompt: state.extra is String
+                        ? state.extra as String
+                        : '',
+                    startInAiMode: true,
+                  ),
                 ),
               ),
             ],

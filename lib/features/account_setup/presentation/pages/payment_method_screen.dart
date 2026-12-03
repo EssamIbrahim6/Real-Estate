@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimensions.dart';
 import '../../../../core/helpers/spacing.dart';
 import '../../domain/entities/user_profile_entity.dart';
@@ -42,6 +41,7 @@ class PaymentMethodScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<AccountSetupCubit, AccountSetupState>(
       builder: (context, state) {
+        final colors = Theme.of(context).colorScheme;
         final selectedMethod = state.data.paymentMethod;
 
         return Scaffold(
@@ -63,13 +63,13 @@ class PaymentMethodScreen extends StatelessWidget {
                           child: Container(
                             padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
-                              color: AppColors.inputBackground,
+                              color: colors.surfaceContainerLow,
                               borderRadius: BorderRadius.circular(12),
                             ),
-                            child: const Icon(
+                            child: Icon(
                               Icons.arrow_back_ios_new,
                               size: 18,
-                              color: AppColors.brandNavy,
+                              color: colors.onSurface,
                             ),
                           ),
                         ),
@@ -98,15 +98,15 @@ class PaymentMethodScreen extends StatelessWidget {
                                 ),
                                 decoration: BoxDecoration(
                                   color: isSelected
-                                      ? AppColors.brandGreen.withValues(
+                                      ? colors.primary.withValues(
                                           alpha: 0.08,
                                         )
-                                      : AppColors.inputBackground,
+                                      : colors.surfaceContainerLow,
                                   borderRadius: BorderRadius.circular(16),
                                   border: Border.all(
                                     color: isSelected
-                                        ? AppColors.brandGreen
-                                        : AppColors.inputBorder,
+                                        ? colors.primary
+                                        : colors.outlineVariant,
                                     width: isSelected ? 2 : 1,
                                   ),
                                 ),
@@ -115,14 +115,14 @@ class PaymentMethodScreen extends StatelessWidget {
                                     Container(
                                       padding: const EdgeInsets.all(10),
                                       decoration: BoxDecoration(
-                                        color: Colors.white,
+                                        color: colors.surfaceContainerHighest,
                                         borderRadius: BorderRadius.circular(12),
                                       ),
                                       child: Icon(
                                         item.icon,
                                         color: isSelected
-                                            ? AppColors.brandGreen
-                                            : AppColors.brandNavy,
+                                            ? colors.primary
+                                            : colors.onSurface,
                                         size: 24,
                                       ),
                                     ),
@@ -135,7 +135,7 @@ class PaymentMethodScreen extends StatelessWidget {
                                           fontWeight: isSelected
                                               ? FontWeight.w700
                                               : FontWeight.w500,
-                                          color: AppColors.brandNavy,
+                                          color: colors.onSurface,
                                         ),
                                       ),
                                     ),
@@ -144,8 +144,8 @@ class PaymentMethodScreen extends StatelessWidget {
                                           ? Icons.radio_button_checked
                                           : Icons.radio_button_off,
                                       color: isSelected
-                                          ? AppColors.brandGreen
-                                          : AppColors.textMuted,
+                                          ? colors.primary
+                                          : colors.onSurfaceVariant,
                                     ),
                                   ],
                                 ),
@@ -171,20 +171,21 @@ class PaymentMethodScreen extends StatelessWidget {
                           ? () => context.push('/account-setup/personal-info')
                           : null,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.brandGreen,
-                        disabledBackgroundColor: AppColors.brandGreen
+                        backgroundColor: colors.primary,
+                        foregroundColor: colors.onPrimary,
+                        disabledBackgroundColor: colors.primary
                             .withValues(alpha: 0.3),
                         elevation: 0,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
                         ),
                       ),
-                      child: const Text(
+                      child: Text(
                         'Next',
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
-                          color: Colors.white,
+                          color: colors.onPrimary,
                         ),
                       ),
                     ),

@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:real_estate_app/core/constants/app_assets.dart';
 import 'package:real_estate_app/l10n/generated/app_localizations.dart';
 
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/helpers/spacing.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/app_feedback.dart';
@@ -130,20 +129,20 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       child: ElevatedButton(
                         onPressed: isLoading ? null : _onSendResetPressed,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.brandGreen,
-                          foregroundColor: Colors.white,
+                          backgroundColor: colors.primary,
+                          foregroundColor: colors.onPrimary,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(16),
                           ),
                         ),
                         child: isLoading
-                            ? const SizedBox(
+                            ? SizedBox(
                                 width: 22,
                                 height: 22,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2.5,
-                                  color: Colors.white,
+                                  color: colors.onPrimary,
                                 ),
                               )
                             : Text(
@@ -151,10 +150,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                                     ? (l10n?.authResendLink ?? 'Resend Link')
                                     : (l10n?.authSendResetLink ??
                                           'Send Reset Link'),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
-                                  color: Colors.white,
+                                  color: colors.onPrimary,
                                 ),
                               ),
                       ),

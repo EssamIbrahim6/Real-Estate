@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimensions.dart';
 import '../../../../core/helpers/spacing.dart';
 import '../../../../core/utils/validators.dart';
@@ -65,6 +64,7 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
         }
       },
       builder: (context, state) {
+        final colors = Theme.of(context).colorScheme;
         final isLoading = state is AccountSetupLoading;
         final localImagePath = state.data.localImagePath;
 
@@ -89,13 +89,13 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
                             child: Container(
                               padding: const EdgeInsets.all(10),
                               decoration: BoxDecoration(
-                                color: AppColors.inputBackground,
+                                color: colors.surfaceContainerLow,
                                 borderRadius: BorderRadius.circular(12),
                               ),
-                              child: const Icon(
+                              child: Icon(
                                 Icons.arrow_back_ios_new,
                                 size: 18,
-                                color: AppColors.brandNavy,
+                                color: colors.onSurface,
                               ),
                             ),
                           ),
@@ -114,15 +114,15 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
                               children: [
                                 CircleAvatar(
                                   radius: 54,
-                                  backgroundColor: AppColors.inputBackground,
+                                  backgroundColor: colors.surfaceContainerLow,
                                   backgroundImage: localImagePath != null
                                       ? FileImage(File(localImagePath))
                                       : null,
                                   child: localImagePath == null
-                                      ? const Icon(
+                                      ? Icon(
                                           Icons.person,
                                           size: 56,
-                                          color: AppColors.textMuted,
+                                          color: colors.onSurfaceVariant,
                                         )
                                       : null,
                                 ),
@@ -135,14 +135,14 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
                                         .pickProfileImage(),
                                     child: Container(
                                       padding: const EdgeInsets.all(8),
-                                      decoration: const BoxDecoration(
-                                        color: AppColors.brandGreen,
+                                      decoration: BoxDecoration(
+                                        color: colors.primary,
                                         shape: BoxShape.circle,
                                       ),
-                                      child: const Icon(
+                                      child: Icon(
                                         Icons.edit,
                                         size: 16,
-                                        color: Colors.white,
+                                        color: colors.onPrimary,
                                       ),
                                     ),
                                   ),
@@ -161,12 +161,12 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
                                 : null,
                             decoration: InputDecoration(
                               hintText: 'Full Name',
-                              prefixIcon: const Icon(
+                              prefixIcon: Icon(
                                 Icons.person_outline,
-                                color: AppColors.textSecondary,
+                                color: colors.onSurfaceVariant,
                               ),
                               filled: true,
-                              fillColor: AppColors.inputBackground,
+                              fillColor: colors.surfaceContainerLow,
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(16),
                                 borderSide: BorderSide.none,
@@ -185,12 +185,12 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
                                 : null,
                             decoration: InputDecoration(
                               hintText: 'Phone Number',
-                              prefixIcon: const Icon(
+                              prefixIcon: Icon(
                                 Icons.phone_outlined,
-                                color: AppColors.textSecondary,
+                                color: colors.onSurfaceVariant,
                               ),
                               filled: true,
-                              fillColor: AppColors.inputBackground,
+                              fillColor: colors.surfaceContainerLow,
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(16),
                                 borderSide: BorderSide.none,
@@ -206,12 +206,12 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
                             validator: AppValidators.email,
                             decoration: InputDecoration(
                               hintText: 'Email Address',
-                              prefixIcon: const Icon(
+                              prefixIcon: Icon(
                                 Icons.email_outlined,
-                                color: AppColors.textSecondary,
+                                color: colors.onSurfaceVariant,
                               ),
                               filled: true,
-                              fillColor: AppColors.inputBackground,
+                              fillColor: colors.surfaceContainerLow,
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(16),
                                 borderSide: BorderSide.none,
@@ -235,27 +235,28 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
                     child: ElevatedButton(
                       onPressed: isLoading ? null : _onFinishPressed,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.brandGreen,
+                        backgroundColor: colors.primary,
+                        foregroundColor: colors.onPrimary,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
                         ),
                       ),
                       child: isLoading
-                          ? const SizedBox(
+                          ? SizedBox(
                               width: 22,
                               height: 22,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2.5,
-                                color: Colors.white,
+                                color: colors.onPrimary,
                               ),
                             )
-                          : const Text(
+                          : Text(
                               'Finish',
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
-                                color: Colors.white,
+                                color: colors.onPrimary,
                               ),
                             ),
                     ),

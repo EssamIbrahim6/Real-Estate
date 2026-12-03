@@ -1,8 +1,6 @@
 ﻿import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../../../core/constants/app_colors.dart';
-
 class OtpInputBoxes extends StatefulWidget {
   final int length;
   final ValueChanged<String> onCompleted;
@@ -72,6 +70,8 @@ class _OtpInputBoxesState extends State<OtpInputBoxes> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: List.generate(widget.length, (index) {
@@ -79,14 +79,14 @@ class _OtpInputBoxesState extends State<OtpInputBoxes> {
           width: 64,
           height: 64,
           decoration: BoxDecoration(
-            color: AppColors.inputBackground,
+            color: colors.surfaceContainerLow,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: widget.hasError
-                  ? AppColors.error
+                  ? colors.error
                   : (_focusNodes[index].hasFocus
-                        ? AppColors.brandNavy
-                        : AppColors.transparent),
+                        ? colors.primary
+                        : Colors.transparent),
               width: 1.5,
             ),
           ),
@@ -109,10 +109,10 @@ class _OtpInputBoxesState extends State<OtpInputBoxes> {
                 textAlign: TextAlign.center,
                 maxLength: 1,
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.brandNavy,
+                  color: colors.onSurface,
                 ),
                 decoration: const InputDecoration(
                   counterText: '',

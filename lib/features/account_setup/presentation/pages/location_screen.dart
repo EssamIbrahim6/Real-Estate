@@ -4,7 +4,6 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimensions.dart';
 import '../../../../core/helpers/spacing.dart';
 import '../../../../core/router/route_names.dart';
@@ -53,6 +52,7 @@ class _LocationScreenState extends State<LocationScreen> {
         }
       },
       builder: (context, state) {
+        final colors = Theme.of(context).colorScheme;
         final location = state.data.location;
         final currentPoint = location != null
             ? LatLng(location.latitude, location.longitude)
@@ -60,7 +60,7 @@ class _LocationScreenState extends State<LocationScreen> {
         final isLocating = state is AccountSetupLocating;
 
         return Scaffold(
-          backgroundColor: AppColors.surface,
+          backgroundColor: colors.surface,
           body: SafeArea(
             child: Column(
               children: [
@@ -81,13 +81,13 @@ class _LocationScreenState extends State<LocationScreen> {
                               child: Container(
                                 padding: const EdgeInsets.all(10),
                                 decoration: BoxDecoration(
-                                  color: AppColors.inputBackground,
+                                  color: colors.surfaceContainerLow,
                                   borderRadius: BorderRadius.circular(12),
                                 ),
-                                child: const Icon(
+                                child: Icon(
                                   Icons.arrow_back_ios_new,
                                   size: 18,
-                                  color: AppColors.brandNavy,
+                                  color: colors.onSurface,
                                 ),
                               ),
                             ),
@@ -95,10 +95,10 @@ class _LocationScreenState extends State<LocationScreen> {
                               onPressed: () => context.push(
                                 AppRoutes.accountSetupPreferences,
                               ), // Skip to preferences
-                              child: const Text(
+                              child: Text(
                                 'Skip',
                                 style: TextStyle(
-                                  color: AppColors.textSecondary,
+                                  color: colors.onSurfaceVariant,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -120,7 +120,7 @@ class _LocationScreenState extends State<LocationScreen> {
                           width: double.infinity,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: AppColors.inputBorder),
+                            border: Border.all(color: colors.outlineVariant),
                           ),
                           clipBehavior: Clip.antiAlias,
                           child: Stack(
@@ -159,10 +159,10 @@ class _LocationScreenState extends State<LocationScreen> {
                                         point: currentPoint,
                                         width: 50,
                                         height: 50,
-                                        child: const Icon(
+                                        child: Icon(
                                           Icons.location_on,
                                           size: 46,
-                                          color: AppColors.brandGreen,
+                                          color: colors.primary,
                                         ),
                                       ),
                                     ],
@@ -173,24 +173,24 @@ class _LocationScreenState extends State<LocationScreen> {
                                 right: 12,
                                 bottom: 12,
                                 child: FloatingActionButton.small(
-          backgroundColor: Theme.of(context).colorScheme.surface,
+                                  backgroundColor: colors.surface,
                                   onPressed: isLocating
                                       ? null
                                       : () => context
                                             .read<AccountSetupCubit>()
                                             .requestCurrentLocation(),
                                   child: isLocating
-                                      ? const SizedBox(
+                                      ? SizedBox(
                                           width: 18,
                                           height: 18,
                                           child: CircularProgressIndicator(
                                             strokeWidth: 2,
-                                            color: AppColors.brandNavy,
+                                            color: colors.onSurface,
                                           ),
                                         )
-                                      : const Icon(
+                                      : Icon(
                                           Icons.my_location,
-                                          color: AppColors.brandNavy,
+                                          color: colors.onSurface,
                                         ),
                                 ),
                               ),
@@ -206,25 +206,25 @@ class _LocationScreenState extends State<LocationScreen> {
                             vertical: 14,
                           ),
                           decoration: BoxDecoration(
-                            color: AppColors.inputBackground,
+                            color: colors.surfaceContainerLow,
                             borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: AppColors.inputBorder),
+                            border: Border.all(color: colors.outlineVariant),
                           ),
                           child: Row(
                             children: [
-                              const Icon(
+                              Icon(
                                 Icons.location_on_outlined,
-                                color: AppColors.brandGreen,
+                                color: colors.primary,
                                 size: 22,
                               ),
                               horizontalSpace(12),
                               Expanded(
                                 child: Text(
                                   location?.address ?? 'Detecting address...',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w500,
-                                    color: AppColors.brandNavy,
+                                    color: colors.onSurface,
                                   ),
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
@@ -252,20 +252,21 @@ class _LocationScreenState extends State<LocationScreen> {
                           ? () => context.push('/account-setup/preferences')
                           : null,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.brandGreen,
-                        disabledBackgroundColor: AppColors.brandGreen
+                        backgroundColor: colors.primary,
+                        foregroundColor: colors.onPrimary,
+                        disabledBackgroundColor: colors.primary
                             .withValues(alpha: 0.3),
                         elevation: 0,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
                         ),
                       ),
-                      child: const Text(
+                      child: Text(
                         'Next',
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
-                          color: Colors.white,
+                          color: colors.onPrimary,
                         ),
                       ),
                     ),

@@ -50,6 +50,12 @@ class BookingStatusBadge extends StatelessWidget {
           colors.error,
           colors.errorContainer,
         );
+      case BookingStatus.rejected:
+        return (
+          l10n?.bookingStatusRejected ?? 'Rejected',
+          colors.onErrorContainer,
+          colors.errorContainer,
+        );
       case BookingStatus.completed:
         return (
           l10n?.bookingStatusCompleted ?? 'Completed',

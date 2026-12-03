@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/constants/app_colors.dart';
+import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_feedback.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../category/domain/entities/category_entity.dart';
@@ -84,6 +84,8 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
         city: _cityController.text.trim().isEmpty
             ? null
             : _cityController.text.trim(),
+        district: widget.initialFilter.district,
+        locationTerms: widget.initialFilter.locationTerms,
         minPrice: minPrice,
         maxPrice: maxPrice,
         bedrooms: int.tryParse(_bedroomsController.text.trim()),
@@ -91,6 +93,12 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
         isFurnished: _isFurnished,
         listingType: _listingType,
         isAvailable: widget.initialFilter.isAvailable,
+        minArea: widget.initialFilter.minArea,
+        maxArea: widget.initialFilter.maxArea,
+        amenities: widget.initialFilter.amenities,
+        sortBy: widget.initialFilter.sortBy,
+        useFlexibleLocationMatching:
+            widget.initialFilter.useFlexibleLocationMatching,
       ),
     );
   }
@@ -118,7 +126,7 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
                     width: 42,
                     height: 4,
                     decoration: BoxDecoration(
-                      color: AppColors.inputBorder,
+                      color: Theme.of(context).colorScheme.outlineVariant,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -129,9 +137,8 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
                     Expanded(
                       child: Text(
                         l10n?.searchFilters ?? 'Search filters',
-                        style: const TextStyle(
-                          color: AppColors.brandNavy,
-                          fontSize: 20,
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurface,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
@@ -181,8 +188,11 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
                   Padding(
                     padding: const EdgeInsets.only(top: 6),
                     child: Text(
-                      l10n?.homeNoFeatured ?? 'Categories are currently unavailable.',
-                      style: const TextStyle(color: AppColors.textSecondary),
+                      l10n?.homeNoFeatured ??
+                          'Categories are currently unavailable.',
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
                     ),
                   ),
                 const SizedBox(height: 14),
@@ -293,12 +303,9 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
                   ),
                 ),
                 const SizedBox(height: 20),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton(
-                    onPressed: _apply,
-                    child: Text(l10n?.searchApplyFilters ?? 'Apply filters'),
-                  ),
+                AppButton(
+                  onPressed: _apply,
+                  text: l10n?.searchApplyFilters ?? 'Apply filters',
                 ),
               ],
             ),

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:real_estate_app/core/errors/failures.dart';
 import 'package:real_estate_app/core/services/notification_service.dart';
@@ -41,13 +43,15 @@ class _FakeNotificationRepository implements NotificationRepository {
 }
 
 class _FakeBookingRepository implements BookingRepository {
-    bool isDuplicate = false;
-    Failure? duplicateFailure;
-    BookingEntity? createdBooking;
-    Failure? createFailure;
-    bool cancelSuccess = true;
-    Failure? cancelFailure;
-    BookingEntity? fetchedBooking;
+  bool isDuplicate = false;
+  Failure? duplicateFailure;
+  BookingEntity? createdBooking;
+  Failure? createFailure;
+  bool cancelSuccess = true;
+  Failure? cancelFailure;
+  BookingEntity? fetchedBooking;
+  int createCalls = 0;
+  Completer<({Failure? failure, BookingEntity? data})>? createCompleter;
 
   @override
   ResultFuture<bool> checkDuplicateBooking({
@@ -83,6 +87,8 @@ class _FakeBookingRepository implements BookingRepository {
     required String timeSlot,
     String? notes,
   }) async {
+    createCalls++;
+    if (createCompleter != null) return createCompleter!.future;
     if (createFailure != null) {
       return (failure: createFailure, data: null);
     }
@@ -203,6 +209,89 @@ void main() {
       expect(cubit.state.submitError, isNotNull);
       expect(cubit.state.createdBooking, isNull);
     });
+
+    test('ignores rapid duplicate taps while create is in progress', () async {
+      final completer = Completer<({Failure? failure, BookingEntity? data})>();
+      repository.createCompleter = completer;
+
+      final firstSubmission = cubit.submitBooking(
+        estateId: 'estate-1',
+        estateTitle: 'Cozy Flat',
+        estateTitleEn: null,
+        estateTitleAr: null,
+        estateCoverImage: 'cover.jpg',
+        estateAddress: '123 St',
+        estatePrice: 1000,
+        estatePricePeriod: null,
+        listingType: 'rent',
+        customerId: 'cust-1',
+        customerName: 'Customer',
+        customerEmail: 'cust@test.com',
+        customerPhone: '1234567890',
+        agentId: 'agent-1',
+        agentUserId: null,
+        bookingDate: DateTime(2026, 11, 1),
+        timeSlot: '10:00 AM - 11:00 AM',
+      );
+      await Future<void>.delayed(Duration.zero);
+
+      await cubit.submitBooking(
+        estateId: 'estate-1',
+        estateTitle: 'Cozy Flat',
+        estateTitleEn: null,
+        estateTitleAr: null,
+        estateCoverImage: 'cover.jpg',
+        estateAddress: '123 St',
+        estatePrice: 1000,
+        estatePricePeriod: null,
+        listingType: 'rent',
+        customerId: 'cust-1',
+        customerName: 'Customer',
+        customerEmail: 'cust@test.com',
+        customerPhone: '1234567890',
+        agentId: 'agent-1',
+        agentUserId: null,
+        bookingDate: DateTime(2026, 11, 1),
+        timeSlot: '10:00 AM - 11:00 AM',
+      );
+
+      expect(repository.createCalls, 1);
+      completer.complete((failure: null, data: sampleBooking));
+      await firstSubmission;
+      expect(cubit.state.submitStatus, BookingSubmitStatus.success);
+    });
+
+    test(
+      'emits duplicate state when atomic create detects a conflict',
+      () async {
+        repository.createFailure = const DuplicateBookingFailure(
+          message: 'An active booking already exists.',
+        );
+
+        await cubit.submitBooking(
+          estateId: 'estate-1',
+          estateTitle: 'Cozy Flat',
+          estateTitleEn: null,
+          estateTitleAr: null,
+          estateCoverImage: 'cover.jpg',
+          estateAddress: '123 St',
+          estatePrice: 1000,
+          estatePricePeriod: null,
+          listingType: 'rent',
+          customerId: 'cust-1',
+          customerName: 'Customer',
+          customerEmail: 'cust@test.com',
+          customerPhone: '1234567890',
+          agentId: 'agent-1',
+          agentUserId: null,
+          bookingDate: DateTime(2026, 11, 1),
+          timeSlot: '10:00 AM - 11:00 AM',
+        );
+
+        expect(cubit.state.submitStatus, BookingSubmitStatus.duplicate);
+        expect(cubit.state.submitError, contains('active booking'));
+      },
+    );
 
     test('emits [failure] when repository returns a failure', () async {
       repository.createFailure = const ServerFailure(message: 'Server error');
@@ -347,61 +436,69 @@ void main() {
       expect(notificationRepo.created, isEmpty);
     });
 
-    test('cancelBooking notifies the agent, not the cancelling customer', () async {
-      await cubitWithNotifications.cancelBooking(
-        bookingId: 'b-1',
-        requesterId: 'cust-1',
-        agentUserId: 'agent_uid_5',
-        estateTitle: 'Cozy Flat',
-      );
+    test(
+      'cancelBooking notifies the agent, not the cancelling customer',
+      () async {
+        await cubitWithNotifications.cancelBooking(
+          bookingId: 'b-1',
+          requesterId: 'cust-1',
+          agentUserId: 'agent_uid_5',
+          estateTitle: 'Cozy Flat',
+        );
 
-      expect(notificationRepo.created.length, 1);
-      final item = notificationRepo.created.first;
-      expect(item.recipientId, 'agent_uid_5');
-      expect(item.type, NotificationType.bookingStatusChanged);
-      expect(item.deduplicationKey, 'booking_status_b-1_cancelled');
-    });
+        expect(notificationRepo.created.length, 1);
+        final item = notificationRepo.created.first;
+        expect(item.recipientId, 'agent_uid_5');
+        expect(item.type, NotificationType.bookingStatusChanged);
+        expect(item.deduplicationKey, 'booking_status_b-1_cancelled');
+      },
+    );
 
-    test('cancelBooking suppresses notification when actor is the agent', () async {
-      await cubitWithNotifications.cancelBooking(
-        bookingId: 'b-1',
-        requesterId: 'agent_uid_5',
-        agentUserId: 'agent_uid_5',
-        estateTitle: 'Cozy Flat',
-      );
+    test(
+      'cancelBooking suppresses notification when actor is the agent',
+      () async {
+        await cubitWithNotifications.cancelBooking(
+          bookingId: 'b-1',
+          requesterId: 'agent_uid_5',
+          agentUserId: 'agent_uid_5',
+          estateTitle: 'Cozy Flat',
+        );
 
-      expect(notificationRepo.created, isEmpty);
-    });
+        expect(notificationRepo.created, isEmpty);
+      },
+    );
 
-    test('cancelBooking falls back to getBooking when no context is passed', () async {
-      final fetched = BookingEntity(
-        id: 'b-1',
-        estateId: 'estate-1',
-        estateTitle: 'Cozy Flat',
-        estateCoverImage: 'cover.jpg',
-        estateAddress: '123 St',
-        estatePrice: 1000,
-        listingType: 'rent',
-        customerId: 'cust-1',
-        customerName: 'Customer',
-        customerEmail: 'cust@test.com',
-        customerPhone: '1234567890',
-        agentId: 'agent-1',
-        agentUserId: 'agent_uid_5',
-        bookingDate: DateTime(2026, 11, 1),
-        timeSlot: '10:00 AM - 11:00 AM',
-        status: BookingStatus.pending,
-      );
-      repository.fetchedBooking = fetched;
+    test(
+      'cancelBooking falls back to getBooking when no context is passed',
+      () async {
+        final fetched = BookingEntity(
+          id: 'b-1',
+          estateId: 'estate-1',
+          estateTitle: 'Cozy Flat',
+          estateCoverImage: 'cover.jpg',
+          estateAddress: '123 St',
+          estatePrice: 1000,
+          listingType: 'rent',
+          customerId: 'cust-1',
+          customerName: 'Customer',
+          customerEmail: 'cust@test.com',
+          customerPhone: '1234567890',
+          agentId: 'agent-1',
+          agentUserId: 'agent_uid_5',
+          bookingDate: DateTime(2026, 11, 1),
+          timeSlot: '10:00 AM - 11:00 AM',
+          status: BookingStatus.pending,
+        );
+        repository.fetchedBooking = fetched;
 
-      await cubitWithNotifications.cancelBooking(
-        bookingId: 'b-1',
-        requesterId: 'cust-1',
-      );
+        await cubitWithNotifications.cancelBooking(
+          bookingId: 'b-1',
+          requesterId: 'cust-1',
+        );
 
-      expect(notificationRepo.created.length, 1);
-      expect(notificationRepo.created.first.recipientId, 'agent_uid_5');
-    });
+        expect(notificationRepo.created.length, 1);
+        expect(notificationRepo.created.first.recipientId, 'agent_uid_5');
+      },
+    );
   });
 }
-

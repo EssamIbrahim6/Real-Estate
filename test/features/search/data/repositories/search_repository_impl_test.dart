@@ -1,7 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:real_estate_app/core/errors/exceptions.dart';
+import 'package:real_estate_app/core/errors/failures.dart';
 import 'package:real_estate_app/core/utils/typedefs.dart';
 import 'package:real_estate_app/features/estate/domain/entities/estate_entity.dart';
 import 'package:real_estate_app/features/estate/domain/repositories/estate_repository.dart';
+import 'package:real_estate_app/features/search/data/datasources/smart_search_ai_remote_data_source.dart';
+import 'package:real_estate_app/features/search/data/models/smart_search_criteria_model.dart';
 import 'package:real_estate_app/features/search/data/repositories/search_repository_impl.dart';
 import 'package:real_estate_app/features/search/domain/entities/search_filter.dart';
 
@@ -104,11 +108,63 @@ void main() {
       expect(result.failure, isNull);
       expect(result.data, hasLength(1));
     });
+
+    test('flexible AI location matching handles bilingual city and district', () async {
+      final cairoNewCairo = _estate(
+        id: 'match-1',
+        city: 'القاهرة',
+        address: 'التجمع الخامس - القاهرة الجديدة',
+        amenities: const ['Swimming Pool', 'Parking'],
+      );
+      final maadi = _estate(
+        id: 'other-district',
+        city: 'Cairo',
+        address: 'Maadi Degla',
+        amenities: const ['Parking'],
+      );
+      final estateRepository = _FakeEstateRepository([cairoNewCairo, maadi]);
+      final repository = SearchRepositoryImpl(estateRepository);
+
+      final result = await repository.search(
+        const SearchFilter(
+          city: 'Cairo',
+          district: 'New Cairo',
+          locationTerms: ['New Cairo', 'القاهرة الجديدة'],
+          amenities: ['حمام سباحة'],
+          useFlexibleLocationMatching: true,
+        ),
+      );
+
+      expect(result.failure, isNull);
+      expect(estateRepository.city, isNull);
+      expect(result.data?.map((e) => e.id).toList(), ['match-1']);
+    });
+
+    test('parseSmartQuery delegates to AI data source and maps exceptions to Failures', () async {
+      final aiDataSource = _FakeAiDataSource(
+        error: const NetworkException(message: 'No internet'),
+      );
+      final repository = SearchRepositoryImpl(
+        _FakeEstateRepository([]),
+        aiDataSource: aiDataSource,
+      );
+
+      final result = await repository.parseSmartQuery('villa in sheikh zayed');
+
+      expect(result.data, isNull);
+      expect(result.failure, isA<NetworkFailure>());
+      expect(result.failure?.message, 'No internet');
+    });
   });
 }
 
-EstateEntity _estate() => const EstateEntity(
-  id: 'estate-id',
+EstateEntity _estate({
+  String id = 'estate-id',
+  String city = 'Cairo',
+  String address = '12 Main Street',
+  List<String> amenities = const [],
+}) => EstateEntity(
+  id: id,
   title: 'Café apartment',
   description: 'Quiet شقة for rent',
   price: 2500,
@@ -116,8 +172,8 @@ EstateEntity _estate() => const EstateEntity(
   categoryId: 'apartment-id',
   agentId: 'agent-id',
   location: EstateLocationEntity(
-    address: '12 Main Street',
-    city: 'Cairo',
+    address: address,
+    city: city,
     latitude: 30.0,
     longitude: 31.0,
   ),
@@ -127,13 +183,25 @@ EstateEntity _estate() => const EstateEntity(
   bathrooms: 1,
   area: 100,
   isFurnished: true,
-  amenities: [],
+  amenities: amenities,
   rating: 0,
   reviewCount: 0,
   isFeatured: false,
   isAvailable: true,
   status: 'active',
 );
+
+class _FakeAiDataSource implements SmartSearchAiRemoteDataSource {
+  final Object? error;
+
+  _FakeAiDataSource({this.error});
+
+  @override
+  Future<SmartSearchCriteriaModel> parseNaturalLanguageQuery(String query) async {
+    if (error != null) throw error!;
+    return const SmartSearchCriteriaModel();
+  }
+}
 
 class _FakeEstateRepository implements EstateRepository {
   final List<EstateEntity> estates;

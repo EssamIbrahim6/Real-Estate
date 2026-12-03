@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/errors/failures.dart';
 import '../../../../core/services/notification_service.dart';
 import '../../domain/repositories/booking_repository.dart';
 import 'booking_state.dart';
@@ -11,7 +12,7 @@ class BookingCubit extends Cubit<BookingState> {
   final NotificationService? notificationService;
 
   BookingCubit({required this.repository, this.notificationService})
-      : super(const BookingState());
+    : super(const BookingState());
 
   void reset() => emit(const BookingState());
 
@@ -65,8 +66,7 @@ class BookingCubit extends Cubit<BookingState> {
       emit(
         state.copyWith(
           submitStatus: BookingSubmitStatus.duplicate,
-          submitError:
-              'You have already booked this property for the selected date and time.',
+          submitError: 'You have already booked this property for the selected date and time.',
         ),
       );
       return;
@@ -95,6 +95,15 @@ class BookingCubit extends Cubit<BookingState> {
     );
 
     if (result.failure != null) {
+      if (result.failure is DuplicateBookingFailure) {
+        emit(
+          state.copyWith(
+            submitStatus: BookingSubmitStatus.duplicate,
+            submitError: result.failure!.message,
+          ),
+        );
+        return;
+      }
       emit(
         state.copyWith(
           submitStatus: BookingSubmitStatus.failure,

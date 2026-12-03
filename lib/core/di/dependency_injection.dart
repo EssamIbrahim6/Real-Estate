@@ -2,7 +2,9 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:real_estate_app/core/config/gemini_config.dart';
 import 'package:real_estate_app/features/agent/data/datasources/agent_remote_data_source.dart';
 import 'package:real_estate_app/features/agent/data/repositories/agent_repository_impl.dart';
 import 'package:real_estate_app/features/agent/domain/repositories/agent_repository.dart';
@@ -24,8 +26,8 @@ import 'package:real_estate_app/features/category/data/repositories/category_rep
 import 'package:real_estate_app/features/category/domain/repositories/category_repository.dart';
 import 'package:real_estate_app/features/home/presentation/cubit/home_cubit.dart';
 import 'package:real_estate_app/features/listing/presentation/cubit/listing_cubit.dart';
+import 'package:real_estate_app/features/search/data/datasources/smart_search_ai_remote_data_source.dart';
 import 'package:real_estate_app/features/search/data/repositories/search_repository_impl.dart';
-import 'package:real_estate_app/features/search/data/services/smart_search_ai_service.dart';
 import 'package:real_estate_app/features/search/domain/repositories/search_repository.dart';
 import 'package:real_estate_app/features/search/presentation/cubit/search_cubit.dart';
 import 'package:real_estate_app/features/chat/data/datasources/chat_remote_data_source.dart';
@@ -105,6 +107,10 @@ Future<void> initDependencies() async {
   sl.registerLazySingleton<ConnectivityService>(
     () => ConnectivityServiceImpl(),
   );
+
+  // HTTP Client & Environment Configuration
+  sl.registerLazySingleton<http.Client>(() => http.Client());
+  sl.registerLazySingleton<GeminiConfig>(() => GeminiConfig.fromEnv());
 
   // ============================================================
   // CLOUDINARY
@@ -224,9 +230,11 @@ Future<void> initDependencies() async {
   );
 
   sl.registerLazySingleton<EstateRepository>(() => EstateRepositoryImpl(sl()));
-  sl.registerLazySingleton<SearchRepository>(() => SearchRepositoryImpl(sl()));
-  sl.registerLazySingleton<SmartSearchAiService>(
-    () => SmartSearchAiService.fromFirebase(),
+  sl.registerLazySingleton<SmartSearchAiRemoteDataSource>(
+    () => SmartSearchAiRemoteDataSourceImpl(config: sl(), client: sl()),
+  );
+  sl.registerLazySingleton<SearchRepository>(
+    () => SearchRepositoryImpl(sl(), aiDataSource: sl()),
   );
 
   // Chat data source and repository
@@ -265,7 +273,6 @@ Future<void> initDependencies() async {
     () => SearchCubit(
       searchRepository: sl(),
       categoryRepository: sl(),
-      aiService: sl(),
     ),
   );
   sl.registerFactory(

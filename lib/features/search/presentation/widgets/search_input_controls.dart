@@ -1,13 +1,19 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/constants/app_dimensions.dart';
+
 class SearchInputControls extends StatelessWidget {
   const SearchInputControls({
     required this.controller,
     required this.hintText,
+    required this.aiHintText,
     required this.voiceTooltip,
     required this.clearTooltip,
     required this.searchTooltip,
     required this.filterTooltip,
+    required this.aiTooltip,
+    required this.isAiMode,
+    required this.onAiModePressed,
     required this.speechAvailable,
     required this.isListening,
     required this.onSubmitted,
@@ -20,10 +26,13 @@ class SearchInputControls extends StatelessWidget {
 
   final TextEditingController controller;
   final String hintText;
+  final String aiHintText;
   final String voiceTooltip;
   final String clearTooltip;
   final String searchTooltip;
   final String filterTooltip;
+  final String aiTooltip;
+  final bool isAiMode;
   final bool speechAvailable;
   final bool isListening;
   final ValueChanged<String> onSubmitted;
@@ -31,6 +40,7 @@ class SearchInputControls extends StatelessWidget {
   final VoidCallback onClearPressed;
   final VoidCallback onSearchPressed;
   final VoidCallback onFiltersPressed;
+  final VoidCallback onAiModePressed;
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +53,7 @@ class SearchInputControls extends StatelessWidget {
             textInputAction: TextInputAction.search,
             onSubmitted: onSubmitted,
             decoration: InputDecoration(
-              hintText: hintText,
+              hintText: isAiMode ? aiHintText : hintText,
               prefixIcon: const Icon(Icons.search_rounded),
               suffixIcon: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -75,14 +85,17 @@ class SearchInputControls extends StatelessWidget {
                 ],
               ),
               filled: true,
-              fillColor: colors.surface,
-              contentPadding: const EdgeInsets.symmetric(vertical: 18),
+              fillColor: colors.surfaceContainerLow,
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: AppDimensions.p16,
+                vertical: AppDimensions.p16,
+              ),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: AppDimensions.radius12,
                 borderSide: BorderSide(color: colors.outlineVariant),
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: AppDimensions.radius12,
                 borderSide: BorderSide(color: colors.outlineVariant),
               ),
             ),
@@ -94,87 +107,23 @@ class SearchInputControls extends StatelessWidget {
           onPressed: onFiltersPressed,
           icon: const Icon(Icons.tune_rounded),
         ),
+        const SizedBox(width: 4),
+        IconButton(
+          tooltip: aiTooltip,
+          onPressed: onAiModePressed,
+          icon: Icon(
+            Icons.auto_awesome_outlined,
+            size: 20,
+            color: isAiMode ? colors.primary : colors.onSurfaceVariant,
+          ),
+          style: IconButton.styleFrom(
+            backgroundColor: isAiMode
+                ? colors.primary.withValues(alpha: 0.10)
+                : Colors.transparent,
+            minimumSize: Size.square(36),
+          ),
+        ),
       ],
-    );
-  }
-}
-
-class SearchAiPromptCard extends StatelessWidget {
-  const SearchAiPromptCard({
-    required this.title,
-    required this.hint,
-    required this.hasQuery,
-    required this.onPressed,
-    super.key,
-  });
-
-  final String title;
-  final String hint;
-  final bool hasQuery;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 8, 12),
-      decoration: BoxDecoration(
-        color: colors.primaryContainer.withValues(alpha: 0.42),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: colors.primary.withValues(alpha: 0.16)),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: colors.surface.withValues(alpha: 0.8),
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Icon(
-              Icons.auto_awesome_rounded,
-              color: colors.primary,
-              size: 20,
-            ),
-          ),
-          const SizedBox(width: 11),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: textTheme.labelLarge?.copyWith(
-                    color: colors.onSurface,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  hint,
-                  style: textTheme.bodySmall?.copyWith(
-                    color: colors.onSurfaceVariant,
-                    height: 1.3,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          IconButton(
-            visualDensity: VisualDensity.compact,
-            tooltip: title,
-            onPressed: hasQuery ? onPressed : null,
-            icon: Icon(
-              Icons.auto_awesome_rounded,
-              color: hasQuery ? colors.primary : colors.onSurfaceVariant,
-              size: 21,
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

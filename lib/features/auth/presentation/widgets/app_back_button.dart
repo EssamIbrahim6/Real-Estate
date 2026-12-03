@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/constants/app_colors.dart';
-
 class AppBackButton extends StatelessWidget {
   final VoidCallback? onTap;
 
@@ -9,6 +7,8 @@ class AppBackButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
     return Semantics(
       button: true,
       label: 'Back',
@@ -21,22 +21,22 @@ class AppBackButton extends StatelessWidget {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: AppColors.surface,
+              color: colors.surface,
               shape: BoxShape.circle,
-              border: Border.all(color: AppColors.border, width: 1),
+              border: Border.all(color: colors.outlineVariant, width: 1),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.04),
+                  color: colors.shadow.withValues(alpha: 0.12),
                   blurRadius: 8,
                   offset: const Offset(0, 2),
                 ),
               ],
             ),
-            child: const Center(
+            child: Center(
               child: Icon(
                 Icons.arrow_back_ios_new_rounded,
                 size: 18,
-                color: AppColors.brandNavy,
+                color: colors.onSurface,
               ),
             ),
           ),

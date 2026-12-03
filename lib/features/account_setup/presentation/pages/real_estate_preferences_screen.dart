@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimensions.dart';
 import '../../../../core/helpers/spacing.dart';
 import '../../domain/entities/user_profile_entity.dart';
@@ -45,6 +44,7 @@ class RealEstatePreferencesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<AccountSetupCubit, AccountSetupState>(
       builder: (context, state) {
+        final colors = Theme.of(context).colorScheme;
         final selectedTypes = state.data.preferredTypes;
 
         return Scaffold(
@@ -66,13 +66,13 @@ class RealEstatePreferencesScreen extends StatelessWidget {
                           child: Container(
                             padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
-                              color: AppColors.inputBackground,
+                              color: colors.surfaceContainerLow,
                               borderRadius: BorderRadius.circular(12),
                             ),
-                            child: const Icon(
+                            child: Icon(
                               Icons.arrow_back_ios_new,
                               size: 18,
-                              color: AppColors.brandNavy,
+                              color: colors.onSurface,
                             ),
                           ),
                         ),
@@ -110,15 +110,15 @@ class RealEstatePreferencesScreen extends StatelessWidget {
                                 duration: const Duration(milliseconds: 180),
                                 decoration: BoxDecoration(
                                   color: isSelected
-                                      ? AppColors.brandGreen.withValues(
+                                      ? colors.primary.withValues(
                                           alpha: 0.08,
                                         )
-                                      : AppColors.inputBackground,
+                                      : colors.surfaceContainerLow,
                                   borderRadius: BorderRadius.circular(18),
                                   border: Border.all(
                                     color: isSelected
-                                        ? AppColors.brandGreen
-                                        : AppColors.inputBorder,
+                                        ? colors.primary
+                                        : colors.outlineVariant,
                                     width: isSelected ? 2 : 1,
                                   ),
                                 ),
@@ -129,8 +129,8 @@ class RealEstatePreferencesScreen extends StatelessWidget {
                                       item.icon,
                                       size: 38,
                                       color: isSelected
-                                          ? AppColors.brandGreen
-                                          : AppColors.brandNavy,
+                                          ? colors.primary
+                                          : colors.onSurface,
                                     ),
                                     verticalSpace(10),
                                     Text(
@@ -141,8 +141,8 @@ class RealEstatePreferencesScreen extends StatelessWidget {
                                             ? FontWeight.w700
                                             : FontWeight.w500,
                                         color: isSelected
-                                            ? AppColors.brandGreen
-                                            : AppColors.brandNavy,
+                                            ? colors.primary
+                                            : colors.onSurface,
                                       ),
                                     ),
                                   ],
@@ -169,20 +169,21 @@ class RealEstatePreferencesScreen extends StatelessWidget {
                           ? () => context.push('/account-setup/payment')
                           : null,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.brandGreen,
-                        disabledBackgroundColor: AppColors.brandGreen
+                        backgroundColor: colors.primary,
+                        foregroundColor: colors.onPrimary,
+                        disabledBackgroundColor: colors.primary
                             .withValues(alpha: 0.3),
                         elevation: 0,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
                         ),
                       ),
-                      child: const Text(
+                      child: Text(
                         'Next',
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
-                          color: Colors.white,
+                          color: colors.onPrimary,
                         ),
                       ),
                     ),

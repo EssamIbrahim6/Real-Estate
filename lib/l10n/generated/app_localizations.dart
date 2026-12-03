@@ -1991,7 +1991,7 @@ abstract class AppLocalizations {
   /// No description provided for @bookingDuplicateError.
   ///
   /// In en, this message translates to:
-  /// **'You already have a booking for this date and time slot.'**
+  /// **'You already have an active booking for this property.'**
   String get bookingDuplicateError;
 
   /// No description provided for @bookingError.
@@ -2137,6 +2137,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancelled'**
   String get bookingStatusCancelled;
+
+  /// No description provided for @bookingStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get bookingStatusRejected;
 
   /// No description provided for @bookingStatusCompleted.
   ///
@@ -2630,6 +2636,12 @@ abstract class AppLocalizations {
   /// **'Chalet'**
   String get categoryChalet;
 
+  /// No description provided for @categoryCottage.
+  ///
+  /// In en, this message translates to:
+  /// **'Cottage'**
+  String get categoryCottage;
+
   /// No description provided for @supportWebsite.
   ///
   /// In en, this message translates to:
@@ -2671,6 +2683,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Support email address copied'**
   String get supportEmailCopied;
+
+  /// No description provided for @searchAiAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask AI'**
+  String get searchAiAction;
+
+  /// No description provided for @searchAiOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open AI Smart Search'**
+  String get searchAiOpen;
+
+  /// No description provided for @searchAiModeTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'AI search mode'**
+  String get searchAiModeTooltip;
+
+  /// No description provided for @searchAiInputLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the property you want'**
+  String get searchAiInputLabel;
+
+  /// No description provided for @searchAiFilterButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Review filters'**
+  String get searchAiFilterButton;
+
+  /// No description provided for @searchAiInitialTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what you are looking for'**
+  String get searchAiInitialTitle;
+
+  /// No description provided for @searchAiInitialHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe a property naturally. Review the filters before exploring matching listings.'**
+  String get searchAiInitialHint;
+
+  /// No description provided for @searchAiEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching properties'**
+  String get searchAiEmptyTitle;
+
+  /// No description provided for @searchAiEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit your filters or try a more specific description.'**
+  String get searchAiEmptyHint;
+
+  /// No description provided for @searchAiRateLimitError.
+  ///
+  /// In en, this message translates to:
+  /// **'AI search is temporarily busy. Please wait a moment before trying again.'**
+  String get searchAiRateLimitError;
+
+  /// No description provided for @searchAiQuotaError.
+  ///
+  /// In en, this message translates to:
+  /// **'AI search has reached its current service quota. Manual search is still available.'**
+  String get searchAiQuotaError;
+
+  /// No description provided for @searchAiAuthError.
+  ///
+  /// In en, this message translates to:
+  /// **'AI search is not authorized. Please contact support; manual search is still available.'**
+  String get searchAiAuthError;
+
+  /// No description provided for @searchAiServiceError.
+  ///
+  /// In en, this message translates to:
+  /// **'AI search is temporarily unavailable. Manual search is still available.'**
+  String get searchAiServiceError;
+
+  /// No description provided for @searchAiParsing.
+  ///
+  /// In en, this message translates to:
+  /// **'Understanding your query with Gemini AI...'**
+  String get searchAiParsing;
+
+  /// No description provided for @searchAiSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching matching properties...'**
+  String get searchAiSearching;
+
+  /// No description provided for @searchActiveFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Active filters'**
+  String get searchActiveFilters;
+
+  /// No description provided for @searchClearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get searchClearAll;
+
+  /// No description provided for @searchUnsupportedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not filter automatically:'**
+  String get searchUnsupportedNote;
+
+  /// No description provided for @searchAiTryExamples.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Smart Search examples'**
+  String get searchAiTryExamples;
+
+  /// No description provided for @searchDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get searchDistrict;
 }
 
 class _AppLocalizationsDelegate

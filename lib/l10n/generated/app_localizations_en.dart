@@ -1012,7 +1012,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookingDuplicateError =>
-      'You already have a booking for this date and time slot.';
+      'You already have an active booking for this property.';
 
   @override
   String get bookingError => 'Booking failed.';
@@ -1097,6 +1097,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookingStatusCancelled => 'Cancelled';
+
+  @override
+  String get bookingStatusRejected => 'Rejected';
 
   @override
   String get bookingStatusCompleted => 'Completed';
@@ -1369,6 +1372,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categoryChalet => 'Chalet';
 
   @override
+  String get categoryCottage => 'Cottage';
+
+  @override
   String get supportWebsite => 'Website';
 
   @override
@@ -1389,4 +1395,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supportEmailCopied => 'Support email address copied';
+
+  @override
+  String get searchAiAction => 'Ask AI';
+
+  @override
+  String get searchAiOpen => 'Open AI Smart Search';
+
+  @override
+  String get searchAiModeTooltip => 'AI search mode';
+
+  @override
+  String get searchAiInputLabel => 'Describe the property you want';
+
+  @override
+  String get searchAiFilterButton => 'Review filters';
+
+  @override
+  String get searchAiInitialTitle => 'Tell us what you are looking for';
+
+  @override
+  String get searchAiInitialHint =>
+      'Describe a property naturally. Review the filters before exploring matching listings.';
+
+  @override
+  String get searchAiEmptyTitle => 'No matching properties';
+
+  @override
+  String get searchAiEmptyHint =>
+      'Edit your filters or try a more specific description.';
+
+  @override
+  String get searchAiRateLimitError =>
+      'AI search is temporarily busy. Please wait a moment before trying again.';
+
+  @override
+  String get searchAiQuotaError =>
+      'AI search has reached its current service quota. Manual search is still available.';
+
+  @override
+  String get searchAiAuthError =>
+      'AI search is not authorized. Please contact support; manual search is still available.';
+
+  @override
+  String get searchAiServiceError =>
+      'AI search is temporarily unavailable. Manual search is still available.';
+
+  @override
+  String get searchAiParsing => 'Understanding your query with Gemini AI...';
+
+  @override
+  String get searchAiSearching => 'Searching matching properties...';
+
+  @override
+  String get searchActiveFilters => 'Active filters';
+
+  @override
+  String get searchClearAll => 'Clear all';
+
+  @override
+  String get searchUnsupportedNote => 'Could not filter automatically:';
+
+  @override
+  String get searchAiTryExamples => 'Try Smart Search examples';
+
+  @override
+  String get searchDistrict => 'District';
 }

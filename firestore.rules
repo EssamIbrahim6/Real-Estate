@@ -219,10 +219,15 @@ service cloud.firestore {
       return signedIn() && exists(agentPath) && get(agentPath).data.userId == request.auth.uid;
     }
 
-    function validBookingCreate() {
+    function bookingLockPath(customerId, estateId) {
+      return /databases/$(database)/documents/bookingLocks/$(customerId)/estates/$(estateId);
+    }
+
+    function validBookingCreate(bookingId) {
       let data = request.resource.data;
       let estatePath = /databases/$(database)/documents/estates/$(data.estateId);
       let agentPath = /databases/$(database)/documents/agents/$(data.agentId);
+      let lockPath = bookingLockPath(data.customerId, data.estateId);
       return signedIn() &&
         data.customerId == request.auth.uid &&
         data.status == 'pending' &&
@@ -240,7 +245,13 @@ service cloud.firestore {
         get(estatePath).data.get('isAvailable', true) == true &&
         get(estatePath).data.agentId == data.agentId &&
         exists(agentPath) &&
-        (data.agentUserId == null || get(agentPath).data.userId == data.agentUserId);
+        (data.agentUserId == null || get(agentPath).data.userId == data.agentUserId) &&
+        existsAfter(lockPath) &&
+        getAfter(lockPath).data.bookingId == bookingId &&
+        getAfter(lockPath).data.customerId == data.customerId &&
+        getAfter(lockPath).data.estateId == data.estateId &&
+        getAfter(lockPath).data.agentId == data.agentId &&
+        getAfter(lockPath).data.createdAt == request.time;
     }
 
     function validBookingCustomerCancel() {
@@ -256,7 +267,7 @@ service cloud.firestore {
       let changed = request.resource.data.diff(resource.data).affectedKeys();
       let isAgent = isAssignedAgent(resource.data.agentId);
       let validTransition =
-        (resource.data.status == 'pending' && request.resource.data.status in ['confirmed', 'cancelled']) ||
+        (resource.data.status == 'pending' && request.resource.data.status in ['confirmed', 'cancelled', 'rejected']) ||
         (resource.data.status == 'confirmed' && request.resource.data.status in ['completed', 'cancelled']);
       return isAgent &&
         changed.hasOnly(['status', 'updatedAt']) &&
@@ -264,8 +275,33 @@ service cloud.firestore {
         request.resource.data.updatedAt == request.time;
     }
 
+    function validBookingLockWrite(customerId, estateId) {
+      let data = request.resource.data;
+      let bookingPath = /databases/$(database)/documents/bookings/$(data.bookingId);
+      return signedIn() &&
+        request.auth.uid == customerId &&
+        data.keys().hasAll(['bookingId', 'customerId', 'estateId', 'agentId', 'createdAt']) &&
+        data.keys().hasOnly(['bookingId', 'customerId', 'estateId', 'agentId', 'createdAt']) &&
+        data.bookingId is string &&
+        data.customerId == customerId &&
+        data.estateId == estateId &&
+        data.createdAt == request.time &&
+        existsAfter(bookingPath) &&
+        getAfter(bookingPath).data.customerId == customerId &&
+        getAfter(bookingPath).data.estateId == estateId &&
+        getAfter(bookingPath).data.agentId == data.agentId &&
+        getAfter(bookingPath).data.status == 'pending';
+    }
+
+    function validBookingLockUpdate(customerId, estateId) {
+      let previousBookingPath = /databases/$(database)/documents/bookings/$(resource.data.bookingId);
+      return validBookingLockWrite(customerId, estateId) &&
+        (!exists(previousBookingPath) ||
+          get(previousBookingPath).data.status in ['cancelled', 'rejected', 'completed']);
+    }
+
     match /bookings/{bookingId} {
-      allow create: if validBookingCreate();
+      allow create: if validBookingCreate(bookingId);
       allow get: if signedIn() && (
         resource.data.customerId == request.auth.uid ||
         isAssignedAgent(resource.data.agentId)
@@ -278,6 +314,15 @@ service cloud.firestore {
         validBookingCustomerCancel() ||
         validBookingAgentUpdate()
       );
+      allow delete: if false;
+    }
+
+    match /bookingLocks/{customerId}/estates/{estateId} {
+      allow get: if signedIn() &&
+        (request.auth.uid == customerId ||
+          isAssignedAgent(resource.data.agentId));
+      allow create: if validBookingLockWrite(customerId, estateId);
+      allow update: if validBookingLockUpdate(customerId, estateId);
       allow delete: if false;
     }
 

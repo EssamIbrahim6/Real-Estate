@@ -5,7 +5,6 @@ import 'package:real_estate_app/core/constants/app_assets.dart';
 import 'package:real_estate_app/core/helpers/auth_navigation_helper.dart';
 import 'package:real_estate_app/l10n/generated/app_localizations.dart';
 
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/helpers/spacing.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/app_feedback.dart';
@@ -127,27 +126,28 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       child: ElevatedButton(
                         onPressed: isLoading ? null : _onRegisterPressed,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.brandGreen,
+                          backgroundColor: colors.primary,
+                          foregroundColor: colors.onPrimary,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(16),
                           ),
                         ),
                         child: isLoading
-                            ? const SizedBox(
+                            ? SizedBox(
                                 width: 22,
                                 height: 22,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2.5,
-                                  color: Colors.white,
+                                  color: colors.onPrimary,
                                 ),
                               )
                             : Text(
                                 l10n?.authRegisterButton ?? 'Register',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
-                                  color: Colors.white,
+                                  color: colors.onPrimary,
                                 ),
                               ),
                       ),
@@ -169,10 +169,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           onTap: () => context.pushReplacementNamed('login'),
                           child: Text(
                             l10n?.authSignInLink ?? 'Sign In',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
-                              color: AppColors.brandGreen,
+                              color: colors.primary,
                             ),
                           ),
                         ),

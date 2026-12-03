@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import 'package:real_estate_app/core/constants/app_assets.dart';
 import 'package:real_estate_app/core/helpers/auth_navigation_helper.dart';
 import 'package:real_estate_app/l10n/generated/app_localizations.dart';
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/helpers/spacing.dart';
 import '../../../../core/widgets/app_feedback.dart';
 import '../cubit/auth_cubit.dart';
@@ -113,8 +112,8 @@ class WelcomeScreen extends StatelessWidget {
                             ),
                             TextSpan(
                               text: l10n?.authExplore ?? 'explore?',
-                              style: const TextStyle(
-                                color: AppColors.brandGreen,
+                              style: TextStyle(
+                                color: colors.primary,
                               ),
                             ),
                           ],
@@ -140,7 +139,8 @@ class WelcomeScreen extends StatelessWidget {
                         child: ElevatedButton(
                           onPressed: () => context.pushNamed('login'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.brandGreen,
+                            backgroundColor: colors.primary,
+                            foregroundColor: colors.onPrimary,
                             elevation: 0,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(16),
@@ -149,19 +149,19 @@ class WelcomeScreen extends StatelessWidget {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              const Icon(
+                              Icon(
                                 Icons.email_outlined,
-                                color: Colors.white,
+                                color: colors.onPrimary,
                                 size: 20,
                               ),
                               const SizedBox(width: 10),
                               Text(
                                 l10n?.authContinueWithEmail ??
                                     'Continue with Email',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
-                                  color: Colors.white,
+                                  color: colors.onPrimary,
                                 ),
                               ),
                             ],
@@ -215,10 +215,10 @@ class WelcomeScreen extends StatelessWidget {
                             onTap: () => context.pushNamed('register'),
                             child: Text(
                               l10n?.authRegisterLink ?? 'Register',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.brandGreen,
+                                color: colors.primary,
                               ),
                             ),
                           ),

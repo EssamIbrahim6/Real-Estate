@@ -34,6 +34,7 @@ void main() {
       expect(BookingStatus.fromString('pending'), BookingStatus.pending);
       expect(BookingStatus.fromString('confirmed'), BookingStatus.confirmed);
       expect(BookingStatus.fromString('cancelled'), BookingStatus.cancelled);
+      expect(BookingStatus.fromString('rejected'), BookingStatus.rejected);
       expect(BookingStatus.fromString('completed'), BookingStatus.completed);
       expect(BookingStatus.fromString('unknown'), BookingStatus.pending);
       expect(BookingStatus.fromString(null), BookingStatus.pending);
@@ -43,6 +44,7 @@ void main() {
       expect(BookingStatus.pending.toJson(), 'pending');
       expect(BookingStatus.confirmed.toJson(), 'confirmed');
       expect(BookingStatus.cancelled.toJson(), 'cancelled');
+      expect(BookingStatus.rejected.toJson(), 'rejected');
       expect(BookingStatus.completed.toJson(), 'completed');
     });
 
@@ -50,7 +52,47 @@ void main() {
       expect(BookingStatus.pending.isCancellable, isTrue);
       expect(BookingStatus.confirmed.isCancellable, isTrue);
       expect(BookingStatus.cancelled.isCancellable, isFalse);
+      expect(BookingStatus.rejected.isCancellable, isFalse);
       expect(BookingStatus.completed.isCancellable, isFalse);
+    });
+
+    test('allows only valid booking status transitions', () {
+      expect(
+        BookingStatus.pending.canTransitionTo(BookingStatus.confirmed),
+        isTrue,
+      );
+      expect(
+        BookingStatus.pending.canTransitionTo(BookingStatus.cancelled),
+        isTrue,
+      );
+      expect(
+        BookingStatus.pending.canTransitionTo(BookingStatus.rejected),
+        isTrue,
+      );
+      expect(
+        BookingStatus.confirmed.canTransitionTo(BookingStatus.completed),
+        isTrue,
+      );
+      expect(
+        BookingStatus.confirmed.canTransitionTo(BookingStatus.cancelled),
+        isTrue,
+      );
+      expect(
+        BookingStatus.pending.canTransitionTo(BookingStatus.completed),
+        isFalse,
+      );
+      expect(
+        BookingStatus.cancelled.canTransitionTo(BookingStatus.pending),
+        isFalse,
+      );
+      expect(
+        BookingStatus.rejected.canTransitionTo(BookingStatus.pending),
+        isFalse,
+      );
+      expect(
+        BookingStatus.completed.canTransitionTo(BookingStatus.confirmed),
+        isFalse,
+      );
     });
   });
 
@@ -104,4 +146,3 @@ void main() {
     });
   });
 }
-

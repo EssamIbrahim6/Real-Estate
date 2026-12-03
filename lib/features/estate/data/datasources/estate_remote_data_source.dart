@@ -170,10 +170,89 @@ class EstateRemoteDataSourceImpl implements EstateRemoteDataSource {
           .map((doc) => EstateModel.fromFirestore(doc))
           .toList();
     } on FirebaseException catch (e) {
+      if (e.code == 'failed-precondition') {
+        return _getEstatesWithClientFallback(
+          categoryId: categoryId,
+          city: city,
+          limit: limit,
+          minPrice: minPrice,
+          maxPrice: maxPrice,
+          bedrooms: bedrooms,
+          bathrooms: bathrooms,
+          isFurnished: isFurnished,
+          listingType: listingType,
+          isAvailable: isAvailable,
+        );
+      }
       throw ServerException(message: e.message ?? 'Failed to load estates');
     } catch (e) {
       throw ServerException(message: e.toString());
     }
+  }
+
+  /// Fallback when Firestore lacks a composite index for a multi-filter query.
+  /// Queries a single indexed predicate and applies the remaining exact/range
+  /// filters in memory so compound searches degrade gracefully.
+  Future<List<EstateModel>> _getEstatesWithClientFallback({
+    String? categoryId,
+    String? city,
+    int? limit,
+    double? minPrice,
+    double? maxPrice,
+    int? bedrooms,
+    int? bathrooms,
+    bool? isFurnished,
+    String? listingType,
+    bool? isAvailable,
+  }) async {
+    Query<Map<String, dynamic>> baseQuery = _firestore.collection('estates');
+    if (isAvailable != null) {
+      baseQuery = baseQuery.where('isAvailable', isEqualTo: isAvailable);
+    }
+
+    final snapshot = await baseQuery.get();
+    final filtered = snapshot.docs
+        .map((doc) => EstateModel.fromFirestore(doc))
+        .where((estate) {
+          if (categoryId != null &&
+              categoryId.isNotEmpty &&
+              estate.categoryId != categoryId) {
+            return false;
+          }
+          if (city != null && city.isNotEmpty && estate.location.city != city) {
+            return false;
+          }
+          if (listingType != null &&
+              listingType.isNotEmpty &&
+              estate.listingType != listingType) {
+            return false;
+          }
+          if (isFurnished != null && estate.isFurnished != isFurnished) {
+            return false;
+          }
+          if (isAvailable != null && estate.isAvailable != isAvailable) {
+            return false;
+          }
+          if (minPrice != null && estate.price < minPrice) {
+            return false;
+          }
+          if (maxPrice != null && estate.price > maxPrice) {
+            return false;
+          }
+          if (bedrooms != null && estate.bedrooms != bedrooms) {
+            return false;
+          }
+          if (bathrooms != null && estate.bathrooms != bathrooms) {
+            return false;
+          }
+          return true;
+        })
+        .toList();
+
+    if (limit != null && limit > 0 && filtered.length > limit) {
+      return filtered.take(limit).toList();
+    }
+    return filtered;
   }
 
   @override

@@ -408,7 +408,7 @@
 
   "bookingTitle": "Book a Visit",
   "bookingSuccess": "Visit booked successfully!",
-  "bookingDuplicateError": "You already have a booking for this date and time slot.",
+  "bookingDuplicateError": "You already have an active booking for this property.",
   "bookingError": "Booking failed.",
   "bookingCustomerSection": "Your Details",
   "bookingCustomerName": "Full Name",
@@ -440,6 +440,7 @@
   "bookingStatusPending": "Pending",
   "bookingStatusConfirmed": "Confirmed",
   "bookingStatusCancelled": "Cancelled",
+  "bookingStatusRejected": "Rejected",
   "bookingStatusCompleted": "Completed",
   "bookingPropertySnapshot": "Property",
   "bookingCancelTitle": "Cancel Booking?",
@@ -532,6 +533,7 @@
   "categoryPenthouse": "Penthouse",
   "categoryLand": "Land",
   "categoryChalet": "Chalet",
+  "categoryCottage": "Cottage",
 
   "supportWebsite": "Website",
   "supportEmailUs": "Email Us",
@@ -539,5 +541,26 @@
   "supportBuyer": "Buyer",
   "supportEstateAgent": "Estate Agent",
   "supportSubtitle": "Find answers to common questions or reach out directly to our dedicated support team.",
-  "supportEmailCopied": "Support email address copied"
+  "supportEmailCopied": "Support email address copied",
+
+  "searchAiAction": "Ask AI",
+  "searchAiOpen": "Open AI Smart Search",
+  "searchAiModeTooltip": "AI search mode",
+  "searchAiInputLabel": "Describe the property you want",
+  "searchAiFilterButton": "Review filters",
+  "searchAiInitialTitle": "Tell us what you are looking for",
+  "searchAiInitialHint": "Describe a property naturally. Review the filters before exploring matching listings.",
+  "searchAiEmptyTitle": "No matching properties",
+  "searchAiEmptyHint": "Edit your filters or try a more specific description.",
+  "searchAiRateLimitError": "AI search is temporarily busy. Please wait a moment before trying again.",
+  "searchAiQuotaError": "AI search has reached its current service quota. Manual search is still available.",
+  "searchAiAuthError": "AI search is not authorized. Please contact support; manual search is still available.",
+  "searchAiServiceError": "AI search is temporarily unavailable. Manual search is still available.",
+  "searchAiParsing": "Understanding your query with Gemini AI...",
+  "searchAiSearching": "Searching matching properties...",
+  "searchActiveFilters": "Active filters",
+  "searchClearAll": "Clear all",
+  "searchUnsupportedNote": "Could not filter automatically:",
+  "searchAiTryExamples": "Try Smart Search examples",
+  "searchDistrict": "District"
 }

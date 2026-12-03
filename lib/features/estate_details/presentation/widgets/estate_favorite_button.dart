@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/constants/app_colors.dart';
-
 class EstateFavoriteButton extends StatelessWidget {
   final bool isFavorite;
   final bool isLoading;
@@ -15,27 +13,31 @@ class EstateFavoriteButton extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => CircleAvatar(
-    backgroundColor: Colors.white,
-    radius: 20,
-    child: IconButton(
-      key: const Key('estate-favorite-button'),
-      icon: isLoading
-          ? const SizedBox(
-              width: 18,
-              height: 18,
-              child: CircularProgressIndicator(
-                strokeWidth: 2,
-                color: AppColors.brandGreen,
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
+    return CircleAvatar(
+      backgroundColor: colors.surface,
+      radius: 20,
+      child: IconButton(
+        key: const Key('estate-favorite-button'),
+        icon: isLoading
+            ? SizedBox(
+                width: 18,
+                height: 18,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: colors.primary,
+                ),
+              )
+            : Icon(
+                isFavorite ? Icons.favorite : Icons.favorite_border,
+                color: isFavorite ? colors.error : colors.onSurface,
+                size: 20,
               ),
-            )
-          : Icon(
-              isFavorite ? Icons.favorite : Icons.favorite_border,
-              color: isFavorite ? AppColors.error : AppColors.brandNavy,
-              size: 20,
-            ),
-      tooltip: 'Toggle favorite',
-      onPressed: isLoading ? null : onPressed,
-    ),
-  );
+        tooltip: 'Toggle favorite',
+        onPressed: isLoading ? null : onPressed,
+      ),
+    );
+  }
 }

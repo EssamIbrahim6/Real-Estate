@@ -382,7 +382,7 @@
 
   "bookingTitle": "حجز موعد للمعاينة",
   "bookingSuccess": "تم حجز موعد المعاينة بنجاح!",
-  "bookingDuplicateError": "لديك بالفعل حجز لهذا التاريخ والوقت المحدد.",
+  "bookingDuplicateError": "لديك حجز نشط بالفعل لهذا العقار.",
   "bookingError": "فشل الحجز.",
   "bookingCustomerSection": "بياناتك الشخصية",
   "bookingCustomerName": "الاسم بالكامل",
@@ -414,6 +414,7 @@
   "bookingStatusPending": "قيد الانتظار",
   "bookingStatusConfirmed": "مؤكد",
   "bookingStatusCancelled": "ملغي",
+  "bookingStatusRejected": "مرفوض",
   "bookingStatusCompleted": "مكتمل",
   "bookingPropertySnapshot": "العقار",
   "bookingCancelTitle": "إلغاء الحجز؟",
@@ -506,6 +507,7 @@
   "categoryPenthouse": "بنتهاوس",
   "categoryLand": "أرض",
   "categoryChalet": "شاليه",
+  "categoryCottage": "كوخ",
 
   "supportWebsite": "الموقع الإلكتروني",
   "supportEmailUs": "راسلنا بالبريد",
@@ -513,5 +515,26 @@
   "supportBuyer": "مشتري",
   "supportEstateAgent": "وكيل عقاري",
   "supportSubtitle": "اعثر على إجابات للأسئلة الشائعة أو تواصل مباشرة مع فريق الدعم المخصص لدينا.",
-  "supportEmailCopied": "تم نسخ عنوان البريد الإلكتروني للدعم"
+  "supportEmailCopied": "تم نسخ عنوان البريد الإلكتروني للدعم",
+
+  "searchAiAction": "بحث ذكي",
+  "searchAiOpen": "فتح البحث الذكي",
+  "searchAiModeTooltip": "وضع البحث الذكي",
+  "searchAiInputLabel": "صف العقار الذي تبحث عنه",
+  "searchAiFilterButton": "مراجعة الفلاتر",
+  "searchAiInitialTitle": "أخبرنا عمّا تبحث عنه",
+  "searchAiInitialHint": "اكتب وصفاً طبيعياً للعقار، ثم راجع الفلاتر قبل استكشاف النتائج.",
+  "searchAiEmptyTitle": "لا توجد عقارات مطابقة",
+  "searchAiEmptyHint": "عدّل الفلاتر أو جرّب وصفاً أكثر تحديداً.",
+  "searchAiRateLimitError": "البحث الذكي مشغول مؤقتاً. انتظر قليلاً ثم حاول مرة أخرى.",
+  "searchAiQuotaError": "تم بلوغ الحصة الحالية لخدمة البحث الذكي. لا يزال البحث اليدوي متاحاً.",
+  "searchAiAuthError": "تعذر التحقق من صلاحية البحث الذكي. تواصل مع الدعم؛ البحث اليدوي متاح.",
+  "searchAiServiceError": "البحث الذكي غير متاح مؤقتاً. لا يزال البحث اليدوي متاحاً.",
+  "searchAiParsing": "جاري فهم طلبك بالذكاء الاصطناعي...",
+  "searchAiSearching": "جاري البحث عن العقارات المطابقة...",
+  "searchActiveFilters": "الفلاتر المطبّقة",
+  "searchClearAll": "مسح الكل",
+  "searchUnsupportedNote": "تعذرت تصفية هذه الشروط تلقائياً:",
+  "searchAiTryExamples": "جرّب أمثلة البحث الذكي",
+  "searchDistrict": "المنطقة"
 }

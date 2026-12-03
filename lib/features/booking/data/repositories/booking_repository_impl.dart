@@ -60,7 +60,18 @@ class BookingRepositoryImpl implements BookingRepository {
       final result = await _dataSource.createBooking(model);
       return (failure: null, data: result);
     } on FirebaseException catch (e) {
-      return (failure: ServerFailure(message: e.message ?? 'Booking failed.'), data: null);
+      if (e.code == 'already-exists') {
+        return (
+          failure: DuplicateBookingFailure(
+            message: e.message ?? 'An active booking already exists.',
+          ),
+          data: null,
+        );
+      }
+      return (
+        failure: ServerFailure(message: e.message ?? 'Booking failed.'),
+        data: null,
+      );
     } catch (e) {
       return (failure: ServerFailure(message: e.toString()), data: null);
     }
@@ -77,7 +88,10 @@ class BookingRepositoryImpl implements BookingRepository {
       final result = await _dataSource.getBooking(bookingId);
       return (failure: null, data: result);
     } on FirebaseException catch (e) {
-      return (failure: ServerFailure(message: e.message ?? 'Could not load booking.'), data: null);
+      return (
+        failure: ServerFailure(message: e.message ?? 'Could not load booking.'),
+        data: null,
+      );
     } catch (e) {
       return (failure: ServerFailure(message: e.toString()), data: null);
     }
@@ -95,7 +109,12 @@ class BookingRepositoryImpl implements BookingRepository {
       );
       return (failure: null, isSuccess: true);
     } on FirebaseException catch (e) {
-      return (failure: ServerFailure(message: e.message ?? 'Could not cancel booking.'), isSuccess: false);
+      return (
+        failure: ServerFailure(
+          message: e.message ?? 'Could not cancel booking.',
+        ),
+        isSuccess: false,
+      );
     } catch (e) {
       return (failure: ServerFailure(message: e.toString()), isSuccess: false);
     }
@@ -117,10 +136,12 @@ class BookingRepositoryImpl implements BookingRepository {
       );
       return (failure: null, data: isDuplicate);
     } on FirebaseException catch (e) {
-      return (failure: ServerFailure(message: e.message ?? 'Duplicate check failed.'), data: null);
+      return (
+        failure: ServerFailure(message: e.message ?? 'Duplicate check failed.'),
+        data: null,
+      );
     } catch (e) {
       return (failure: ServerFailure(message: e.toString()), data: null);
     }
   }
 }
-

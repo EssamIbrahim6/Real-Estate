@@ -26,3 +26,21 @@ class AuthException implements Exception {
   @override
   String toString() => 'AuthException: $message (code: $code)';
 }
+
+class NetworkException implements Exception {
+  final String message;
+
+  const NetworkException({this.message = 'No internet connection'});
+
+  @override
+  String toString() => 'NetworkException: $message';
+}
+
+class ValidationException implements Exception {
+  final String message;
+
+  const ValidationException({required this.message});
+
+  @override
+  String toString() => 'ValidationException: $message';
+}

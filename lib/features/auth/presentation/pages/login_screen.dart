@@ -6,7 +6,6 @@ import 'package:real_estate_app/core/constants/app_assets.dart';
 import 'package:real_estate_app/core/helpers/auth_navigation_helper.dart';
 import 'package:real_estate_app/l10n/generated/app_localizations.dart';
 
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/helpers/spacing.dart';
 import '../../../../core/utils/validators.dart';
 import '../cubit/auth_cubit.dart';
@@ -164,27 +163,28 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: ElevatedButton(
                         onPressed: isLoading ? null : _onLoginPressed,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.brandGreen,
+                          backgroundColor: colors.primary,
+                          foregroundColor: colors.onPrimary,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(16),
                           ),
                         ),
                         child: isLoading
-                            ? const SizedBox(
+                            ? SizedBox(
                                 width: 22,
                                 height: 22,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2.5,
-                                  color: Colors.white,
+                                  color: colors.onPrimary,
                                 ),
                               )
                             : Text(
                                 l10n?.authLoginButton ?? 'Login',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
-                                  color: Colors.white,
+                                  color: colors.onPrimary,
                                 ),
                               ),
                       ),
@@ -232,10 +232,10 @@ class _LoginScreenState extends State<LoginScreen> {
                           onTap: () => context.pushReplacementNamed('register'),
                           child: Text(
                             l10n?.authRegisterLink ?? 'Register',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
-                              color: AppColors.brandGreen,
+                              color: colors.primary,
                             ),
                           ),
                         ),
